@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spider-Man Movie Invite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Poppins',sans-serif;
+      height:100vh;
+      overflow:hidden;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+      position:relative;
+    }
+    .hearts{
+      position:absolute;
+      inset:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+    .heart{
+      position:absolute;
+      color:#ff4d88;
+      animation:float 8s linear infinite;
+      opacity:.7;
+    }
+    @keyframes float{
+      from{transform:translateY(100vh) scale(.8);opacity:0}
+      10%{opacity:.7}
+      to{transform:translateY(-120px) scale(1.2);opacity:0}
+    }
+    .card{
+      width:min(92vw,440px);
+      background:rgba(255,255,255,.12);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:28px;
+      padding:32px 24px 28px;
+      text-align:center;
+      color:#fff;
+      box-shadow:0 20px 50px rgba(0,0,0,.45);
+      animation:pop .7s ease;
+      position:relative;
+      z-index:2;
+    }
+    @keyframes pop{
+      from{transform:scale(.9);opacity:0}
+      to{transform:scale(1);opacity:1}
+    }
+    .cat{
+      width:160px;
+      height:160px;
+      object-fit:cover;
+      border-radius:22px;
+      margin:0 auto 18px;
+      display:block;
+      box-shadow:0 10px 25px rgba(0,0,0,.35);
+    }
+    h1{
+      font-size:1.45rem;
+      line-height:1.45;
+      margin-bottom:12px;
+      font-weight:700;
+    }
+    p{
+      color:#e5e7eb;
+      font-size:.98rem;
+      margin-bottom:28px;
+    }
+    .buttons{
+      position:relative;
+      height:64px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:14px;
+    }
+    button{
+      border:none;
+      border-radius:999px;
+      padding:14px 22px;
+      font-size:1rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,.25);
+    }
+    #yes{
+      background:linear-gradient(135deg,#ff3d7f,#ff6aa2);
+      color:#fff;
+    }
+    #yes:hover{transform:translateY(-2px) scale(1.03)}
+    #no{
+      background:#fff;
+      color:#111827;
+      position:relative;
+    }
+    .success{
+      display:none;
+      animation:fade .5s ease forwards;
+    }
+    @keyframes fade{
+      from{opacity:0;transform:translateY(8px)}
+      to{opacity:1;transform:translateY(0)}
+    }
+    .big{
+      font-size:2.2rem;
+      margin-bottom:8px;
+    }
+    .small{
+      margin-top:10px;
+      color:#f3f4f6;
+      font-size:1rem;
+    }
+    .sparkles{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      border-radius:28px;
+    }
+    .sparkles span{
+      position:absolute;
+      width:6px;
+      height:6px;
+      background:#fff;
+      border-radius:50%;
+      opacity:.8;
+      animation:twinkle 2.5s infinite ease-in-out;
+    }
+    @keyframes twinkle{
+      0%,100%{transform:scale(.6);opacity:.3}
+      50%{transform:scale(1.4);opacity:1}
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card" id="card">
+    <div class="sparkles" id="sparkles"></div>
+
+    <img class="cat"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVOaa0j8eNGpUPF6rMccFtZnsKZI3KtOQyqgWFUgabnw&s=10"
+      alt="Cute cat">
+
+    <div id="question">
+      <h1>Can I steal a few hours of your time... for a Spider-Man movie? ❤️🕸️</h1>
+      <p>I promise it'll be worth every minute. 🍿</p>
+
+      <div class="buttons" id="buttons">
+        <button id="yes">🕸️ Yes, I'd love to!</button>
+        <button id="no">No</button>
+      </div>
+    </div>
+
+    <div class="success" id="success">
+      <div class="big">❤️ Yay!! ❤️</div>
+      <p>Spider-Man movie date it is! 🍿🕷️</p>
+      <div class="small">I can't wait to make amazing memories with you ✨</div>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts
+    const hearts = document.getElementById('hearts');
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.innerHTML = Math.random() > .5 ? '❤' : '💖';
+      h.style.left = Math.random()*100 + 'vw';
+      h.style.fontSize = (16 + Math.random()*22) + 'px';
+      h.style.animationDuration = (6 + Math.random()*4) + 's';
+      hearts.appendChild(h);
+      setTimeout(() => h.remove(), 10000);
+    }, 350);
+
+    // Sparkles
+    const sparkles = document.getElementById('sparkles');
+    for(let i=0;i<24;i++){
+      const s=document.createElement('span');
+      s.style.left=Math.random()*100+'%';
+      s.style.top=Math.random()*100+'%';
+      s.style.animationDelay=(Math.random()*2.5)+'s';
+      sparkles.appendChild(s);
+    }
+
+    // Escaping No button
+    const no = document.getElementById('no');
+    const buttons = document.getElementById('buttons');
+
+    function moveNo(){
+      const rect = buttons.getBoundingClientRect();
+      const maxX = rect.width - no.offsetWidth;
+      const maxY = rect.height - no.offsetHeight;
+      const x = Math.random()*Math.max(0,maxX);
+      const y = Math.random()*Math.max(0,maxY);
+      no.style.position='absolute';
+      no.style.left=x+'px';
+      no.style.top=y+'px';
+    }
+
+    no.addEventListener('mouseenter', moveNo);
+    no.addEventListener('touchstart', (e)=>{
+      e.preventDefault();
+      moveNo();
+    }, {passive:false});
+
+    // Yes button
+    const yes = document.getElementById('yes');
+    yes.addEventListener('click', ()=>{
+      document.getElementById('question').style.display='none';
+      document.getElementById('success').style.display='block';
+
+      // Heart burst
+      for(let i=0;i<40;i++){
+        setTimeout(()=>{
+          const h=document.createElement('div');
+          h.className='heart';
+          h.innerHTML='💖';
+          h.style.left=50 + (Math.random()*20-10) + 'vw';
+          h.style.top='50vh';
+          h.style.position='fixed';
+          h.style.fontSize=(18+Math.random()*18)+'px';
+          h.style.animation='float 3s ease-out forwards';
+          document.body.appendChild(h);
+          setTimeout(()=>h.remove(),3000);
+        }, i*35);
+      }
+    });
+  </script>
+</body>
+</html>
